@@ -1,1 +1,1 @@
-{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","skipLibCheck":true,"esModuleInterop":true,"strictNullChecks":true,"allowImportingTsExtensions":true,"types":["node","vite/client"]},"include":["*.ts","*.tsx","tests/*.ts"]}
+{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","jsx":"react-jsx","skipLibCheck":true,"esModuleInterop":true,"strictNullChecks":true,"allowImportingTsExtensions":true,"types":["node","vite/client"]},"include":["*.ts","client/*.tsx","client/*.ts","tests/*.ts"]}
