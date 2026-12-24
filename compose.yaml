@@ -1,0 +1,29 @@
+services:
+  mongo:
+    image: mongo:7.0
+    command: ["mongod","--replSet","rs0","--bind_ip_all"]
+    volumes: ["database:/data/db"]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'try { if (rs.status().myState !== 1) quit(1) } catch (e) { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"mongo:27017\"}]}); quit(1) }'"]
+      interval: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    volumes: ["queue:/data"]
+  app:
+    build: .
+    ports: ["127.0.0.1:4173:4173"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/?replicaSet=rs0
+      REDIS_URL: redis://redis:6379
+      APP_URL: http://localhost:4173
+    volumes: ["files:/app/.data"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_started
+volumes:
+  database:
+  files:
+  queue:
